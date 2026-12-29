@@ -593,18 +593,18 @@ export const PROJECTS: Project[] = [
     slug: "adidas-james-harden-what-if",
     jobNo: "21",
     client: "ADIDAS",
-    title: "WHAT IF? LOCKER ROOM - ADIDAS x JAMES HARDEN",
+    title: "WHAT IF? LOCKER ROOM - ADIDAS x JAMES HARDEN, CLEVELAND",
     vertical: "activation",
-    scope: "LOCKER ROOM SET · SNEAKER LOCKERS · DISPLAY PLINTHS · PHOTO MOMENT",
-    blurb: `Oversized locker room photo moment for adidas and James Harden's What If? campaign. The royal blue three-bay set carries the adidas and Harden logos. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines.`,
+    scope: "FABRICATION · INSTALL · DESIGN DEVELOPED WITH 10TIMES",
+    blurb: `Locker room photo moment promoting James Harden's new adidas shoe, installed at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines.`,
     // Three of four frames are portrait: show the whole piece. The landscape
-    // install-day shot leads because it is the only clean, unedited photo and
-    // fills the 4:3 frame; keep it if the edited frames are pulled.
+    // install-day shot leads because it fills the 4:3 frame. All four photos
+    // cleared by the owner, including the edited ones with insets.
     imageFit: "contain",
     images: [
       {
         src: `${S3}/adidas_harden/wide.jpg`,
-        alt: "Wide view of the adidas and James Harden What If? locker room set on install day, a royal blue three-bay build with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
+        alt: "Wide view of the adidas and James Harden What If? locker room set at Rocket Arena in Cleveland, a royal blue three-bay build fabricated and installed by DripDome with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
       },
       {
         src: `${S3}/adidas_harden/locker-bench.jpg`,
@@ -624,10 +624,10 @@ export const PROJECTS: Project[] = [
     featuredOrder: 0,
     sortOrder: 0,
     stats: [
-      { value: "3 BAYS", label: "ROYAL BLUE LOCKER ROOM SET" },
-      { value: "DOZENS", label: "OF COLORWAYS, FLOOR TO CEILING" },
+      { value: "ROCKET ARENA", label: "CLEVELAND, OHIO" },
+      { value: "12 × 8 × 3 FT", label: "ROYAL BLUE LOCKER ROOM SET" },
+      { value: "NYC TO CLE", label: "FABRICATED IN NYC, DRIVEN AND INSTALLED ON SITE" },
       { value: "3 STRIPES", label: "CUT INTO THE LOCKER DOOR VENTS" },
-      { value: "2 VITRINES", label: "SINGLE SHOES ON BLUE PLINTHS" },
     ],
   },
 ];
