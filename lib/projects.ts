@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     blurb: `Built a 10 by 8 foot Alice in Wonderland photo moment featuring custom vinyl wrapped playing cards with the organization's initials and a lush garden wall backdrop. Fabricated off site and installed in under two hours despite strict venue constraints. Organizers cited it as the highlight of the evening.`,
     render: { src: `${S3}/lesgc/render.jpg` },
     featured: true,
-    featuredOrder: 1,
+    featuredOrder: 2,
     images: [
       `${S3}/lesgc/view.jpg`,
       `${S3}/lesgc/twogirls.jpg`,
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
       { value: "TURNKEY", label: "DESIGN TO STYLING" },
     ],
     featured: true,
-    featuredOrder: 8,
+    featuredOrder: 9,
   },
   {
     slug: "this-is-not-a-billboard",
@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
       { value: "IG DRAFTS FUND", label: "PROJECT BACKING" },
     ],
     featured: true,
-    featuredOrder: 6,
+    featuredOrder: 7,
   },
   {
     slug: "google-photos",
@@ -214,7 +214,7 @@ export const PROJECTS: Project[] = [
       { value: "1K+", label: "COMMENTS" },
     ],
     featured: true,
-    featuredOrder: 5,
+    featuredOrder: 6,
   },
   {
     slug: "notloveline",
@@ -240,7 +240,7 @@ export const PROJECTS: Project[] = [
       { value: "4 DAYS", label: "BUILD TIMELINE" },
     ],
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 5,
   },
   {
     slug: "original-southside",
@@ -311,7 +311,7 @@ export const PROJECTS: Project[] = [
       { value: "6", label: "EPISODES · SEASON 1" },
     ],
     featured: true,
-    featuredOrder: 7,
+    featuredOrder: 8,
   },
   {
     slug: "crisscut-new-york",
@@ -393,7 +393,7 @@ export const PROJECTS: Project[] = [
       { value: "PRIVATE", label: "HILTON RESIDENCE" },
     ],
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 3,
   },
   {
     slug: "james-oro-complexcon",
@@ -489,7 +489,7 @@ export const PROJECTS: Project[] = [
       { value: "CUT VINYL", label: "BRAND GRAPHICS" },
     ],
     featured: true,
-    featuredOrder: 9,
+    featuredOrder: 10,
   },
   // Holiday foyer install (job 16): not released yet. Uncomment when cleared by the client.
   // {
@@ -589,7 +589,7 @@ export const PROJECTS: Project[] = [
       `${S3}/adidas/3.jpg`,
     ],
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 4,
     sortOrder: 1,
     stats: [
       { value: "565 5TH AVE", label: "ADIDAS FLAGSHIP · NYC" },
@@ -643,6 +643,39 @@ export const PROJECTS: Project[] = [
       { value: "12 × 8 × 3 FT", label: "ROYAL BLUE LOCKER ROOM SET" },
       { value: "NYC TO CLE", label: "FABRICATED IN NYC, DRIVEN AND INSTALLED ON SITE" },
     ],
+  },
+  {
+    slug: "sloan-hooks-podcast-studio",
+    jobNo: "22",
+    client: "SLOAN HOOKS",
+    title: "PODCAST STUDIO SET - SLOAN HOOKS",
+    vertical: "podcast",
+    scope: "PODCAST STUDIO SET · BUILT-IN BACKDROP WALL · ARCHED LED NICHES · SLAT FEATURE PANEL",
+    blurb: `Built the custom podcast studio set for the Sloan Hooks podcast on YouTube. A dark walnut-tone built-in spans the back wall as the podcast backdrop wall. At its center, a panel of vertical wood slats carries a white LED neon sign reading LET'S GET INTO IT. Two arched display niches with warm LED strip lighting sit either side, holding YouTube Creator Award plaques above cabinets with brass pulls, and open shelving closes the outer edges. A matching desk sits in front. On camera the set glows warm amber, with the host framed dead center under the neon. Since the set was completed, the show has drawn 5.6M+ YouTube views.`,
+    // The wide shot (about 4:3) leads because it fills the frame and shows the
+    // whole build. The on-air frame (about 16:9) letterboxes under the default
+    // "contain", so nothing is cropped and the host's face stays in frame.
+    images: [
+      {
+        src: `${S3}/sloan_hooks/studio-wide.png`,
+        alt: "Wide view of the custom podcast studio set DripDome built for the Sloan Hooks podcast, a walnut-tone podcast backdrop wall with a neon sign, two LED-lit arched niches holding YouTube Creator Award plaques, open shelving and a matching desk in front",
+      },
+      {
+        src: `${S3}/sloan_hooks/on-air.png`,
+        alt: "On-air frame from the Sloan Hooks podcast on YouTube, the host at a mic centered under a white LED neon sign reading LET'S GET INTO IT on a wood slat panel, between two arched niches lit with warm LED strips",
+      },
+    ],
+    stats: [
+      { value: "5.6M+", label: "YOUTUBE VIEWS SINCE THE BUILD" },
+      { value: "BUILT-IN", label: "WALNUT-TONE BACKDROP WALL" },
+      { value: "2 ARCHES", label: "LED-LIT DISPLAY NICHES" },
+      { value: "LED NEON", label: "LET'S GET INTO IT, ON A WOOD SLAT PANEL" },
+    ],
+    // Placement is CHIEF's default, owner to confirm: first on the podcast
+    // studios page, second on the home archive after the Harden build.
+    featured: true,
+    featuredOrder: 1,
+    sortOrder: 0,
   },
 ];
 
