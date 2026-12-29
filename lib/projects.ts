@@ -605,7 +605,7 @@ export const PROJECTS: Project[] = [
     title: "WHAT IF? LOCKER ROOM - ADIDAS x JAMES HARDEN, CLEVELAND",
     vertical: "activation",
     scope: "FABRICATION · INSTALL · DESIGN DEVELOPED WITH 10TIMES",
-    blurb: `Locker room photo moment promoting James Harden's new adidas shoe, installed at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines. The activation was reposted by the Cleveland Cavaliers' official Instagram account.`,
+    blurb: `Locker room photo moment promoting James Harden's new adidas Harden Vol 11, installed in the Sherwin-Williams Atrium at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game on December 15, 2026. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines. The activation was reposted by the Cleveland Cavaliers' official Instagram account on game day, where it has drawn 6.7K+ likes and 60+ comments.`,
     blurbLink: {
       // Owner-supplied link to the repost. A repost only, not a partnership.
       href: "https://www.instagram.com/p/Dg_MbaZnYuN/",
@@ -618,7 +618,7 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: `${S3}/adidas_harden/wide.jpg`,
-        alt: "Wide view of the adidas and James Harden What If? locker room set at Rocket Arena in Cleveland, a royal blue three-bay build fabricated and installed by DripDome with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
+        alt: "Wide view of the adidas Harden Vol 11 What If? locker room set in the Sherwin-Williams Atrium at Rocket Arena in Cleveland, a royal blue three-bay build fabricated and installed by DripDome with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
       },
       {
         src: `${S3}/adidas_harden/locker-bench.jpg`,
@@ -639,9 +639,9 @@ export const PROJECTS: Project[] = [
     sortOrder: 0,
     stats: [
       { value: "ROCKET ARENA", label: "CLEVELAND, OHIO" },
+      { value: "6.7K+ LIKES", label: "ON THE CAVALIERS' OFFICIAL INSTAGRAM" },
       { value: "12 × 8 × 3 FT", label: "ROYAL BLUE LOCKER ROOM SET" },
       { value: "NYC TO CLE", label: "FABRICATED IN NYC, DRIVEN AND INSTALLED ON SITE" },
-      { value: "3 STRIPES", label: "CUT INTO THE LOCKER DOOR VENTS" },
     ],
   },
 ];
