@@ -18,7 +18,7 @@ import {
 import { scrollToIntake } from "@/lib/scrollToIntake";
 
 const HERO_IMAGE =
-  "https://dripdome-site.s3.us-east-2.amazonaws.com/vita_tinab/1.png";
+  "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/wide.jpg";
 
 const BADGES = ["WOMEN OWNED", "NYC + LA", "CONCEPT TO COMPLETION"];
 
@@ -245,7 +245,7 @@ export default function HomeHero() {
               <Box sx={{ position: "relative", aspectRatio: "4 / 3", border: NB_RULE }}>
                 <Image
                   src={HERO_IMAGE}
-                  alt="THIS IS NOT A BILLBOARD, the Vita Kari light box DripDome built on the WeHo Pride parade route"
+                  alt="The adidas Harden Vol 11 What If? locker room set DripDome fabricated and installed in the Sherwin-Williams Atrium at Rocket Arena, Cleveland"
                   fill
                   priority
                   sizes="(max-width: 900px) 90vw, 40vw"
@@ -261,10 +261,10 @@ export default function HomeHero() {
                 }}
               >
                 <Typography sx={{ ...NB_MONO_SX, fontSize: 11, color: NB_COLORS.steel }}>
-                  FIG. 01 · THIS IS NOT A BILLBOARD
+                  FIG. 01 · ADIDAS x HARDEN
                 </Typography>
                 <Typography sx={{ ...NB_MONO_SX, fontSize: 11, color: NB_COLORS.steel }}>
-                  8.8M+ VIEWS
+                  6.7K+ LIKES
                 </Typography>
               </Box>
             </Box>

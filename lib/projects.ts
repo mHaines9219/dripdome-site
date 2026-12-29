@@ -50,14 +50,23 @@ export interface ProjectStat {
 /**
  * A filmstrip frame. Use a bare URL for the default framing, or an object with
  * a per-image `position` (CSS object-position) to override the project default
- * for a single shot that crops badly.
+ * for a single shot that crops badly, and/or its own `alt` text (otherwise the
+ * frame falls back to "<title>, frame N").
  */
-export type ProjectImage = string | { src: string; position?: string };
+export type ProjectImage =
+  string | { src: string; position?: string; alt?: string };
 
 /**
  * Pre-build concept render (SketchUp / 3D). Shown in its own panel beside the
  * filmstrip so the design intent sits next to the shipped build.
  */
+/** An external link on a phrase inside a blurb or case study copy. */
+export interface TextLink {
+  href: string;
+  /** Exact substring of the copy that becomes the link. */
+  text: string;
+}
+
 export interface ProjectRender {
   src: string;
   /** CSS object-position for the render crop. Defaults to "center". */
@@ -72,6 +81,8 @@ export interface Project {
   vertical: VerticalKey;
   scope: string;
   blurb: string;
+  /** Optional external link on a phrase inside `blurb`. */
+  blurbLink?: TextLink;
   images: ProjectImage[];
   /** Optional concept render, displayed alongside the build filmstrip. */
   render?: ProjectRender;
@@ -108,9 +119,8 @@ export const PROJECTS: Project[] = [
     scope: "CONCEPT · FABRICATION · TWO-HOUR VENUE INSTALL",
     blurb: `Built a 10 by 8 foot Alice in Wonderland photo moment featuring custom vinyl wrapped playing cards with the organization's initials and a lush garden wall backdrop. Fabricated off site and installed in under two hours despite strict venue constraints. Organizers cited it as the highlight of the evening.`,
     render: { src: `${S3}/lesgc/render.jpg` },
-    // Leads the home archive.
     featured: true,
-    featuredOrder: 0,
+    featuredOrder: 1,
     images: [
       `${S3}/lesgc/view.jpg`,
       `${S3}/lesgc/twogirls.jpg`,
@@ -154,7 +164,7 @@ export const PROJECTS: Project[] = [
       { value: "TURNKEY", label: "DESIGN TO STYLING" },
     ],
     featured: true,
-    featuredOrder: 7,
+    featuredOrder: 8,
   },
   {
     slug: "this-is-not-a-billboard",
@@ -178,7 +188,7 @@ export const PROJECTS: Project[] = [
       { value: "IG DRAFTS FUND", label: "PROJECT BACKING" },
     ],
     featured: true,
-    featuredOrder: 5,
+    featuredOrder: 6,
   },
   {
     slug: "google-photos",
@@ -204,7 +214,7 @@ export const PROJECTS: Project[] = [
       { value: "1K+", label: "COMMENTS" },
     ],
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 5,
   },
   {
     slug: "notloveline",
@@ -230,7 +240,7 @@ export const PROJECTS: Project[] = [
       { value: "4 DAYS", label: "BUILD TIMELINE" },
     ],
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 4,
   },
   {
     slug: "original-southside",
@@ -301,7 +311,7 @@ export const PROJECTS: Project[] = [
       { value: "6", label: "EPISODES · SEASON 1" },
     ],
     featured: true,
-    featuredOrder: 6,
+    featuredOrder: 7,
   },
   {
     slug: "crisscut-new-york",
@@ -383,7 +393,7 @@ export const PROJECTS: Project[] = [
       { value: "PRIVATE", label: "HILTON RESIDENCE" },
     ],
     featured: true,
-    featuredOrder: 1,
+    featuredOrder: 2,
   },
   {
     slug: "james-oro-complexcon",
@@ -479,7 +489,7 @@ export const PROJECTS: Project[] = [
       { value: "CUT VINYL", label: "BRAND GRAPHICS" },
     ],
     featured: true,
-    featuredOrder: 8,
+    featuredOrder: 9,
   },
   // Holiday foyer install (job 16): not released yet. Uncomment when cleared by the client.
   // {
@@ -579,13 +589,59 @@ export const PROJECTS: Project[] = [
       `${S3}/adidas/3.jpg`,
     ],
     featured: true,
-    featuredOrder: 2,
-    sortOrder: 0,
+    featuredOrder: 3,
+    sortOrder: 1,
     stats: [
       { value: "565 5TH AVE", label: "ADIDAS FLAGSHIP · NYC" },
       { value: "ACRYLIC", label: "CNC CUT 26.2 MILE ROUTE" },
       { value: "DOUBLE SIDED", label: "BRANDED FRONT AND BACK" },
       { value: "HIDDEN", label: "SANDBAGS IN THE LEGS" },
+    ],
+  },
+  {
+    slug: "adidas-james-harden-what-if",
+    jobNo: "21",
+    client: "ADIDAS",
+    title: "WHAT IF? LOCKER ROOM - ADIDAS x JAMES HARDEN, CLEVELAND",
+    vertical: "activation",
+    scope: "FABRICATION · INSTALL · DESIGN DEVELOPED WITH 10TIMES",
+    blurb: `Locker room photo moment promoting James Harden's new adidas Harden Vol 11, installed in the Sherwin-Williams Atrium at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game on December 15, 2026. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines. The activation was reposted by the Cleveland Cavaliers' official Instagram account on game day, where it has drawn 6.7K+ likes and 60+ comments.`,
+    blurbLink: {
+      // Owner-supplied link to the repost. A repost only, not a partnership.
+      href: "https://www.instagram.com/p/Dg_MbaZnYuN/",
+      text: "reposted by the Cleveland Cavaliers' official Instagram account",
+    },
+    // Three of four frames are portrait: show the whole piece. The landscape
+    // install-day shot leads because it fills the 4:3 frame. All four photos
+    // cleared by the owner, including the edited ones with insets.
+    imageFit: "contain",
+    images: [
+      {
+        src: `${S3}/adidas_harden/wide.jpg`,
+        alt: "Wide view of the adidas Harden Vol 11 What If? locker room set in the Sherwin-Williams Atrium at Rocket Arena in Cleveland, a royal blue three-bay build fabricated and installed by DripDome with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
+      },
+      {
+        src: `${S3}/adidas_harden/locker-bench.jpg`,
+        alt: "Center bay of the What If? locker room set, a floor-to-header portrait of James Harden holding armfuls of sneakers with a blue bench on cream posts in front",
+      },
+      {
+        src: `${S3}/adidas_harden/sneaker-locker.jpg`,
+        alt: "Close-up of a locker bay packed floor to ceiling with stacked sneakers, next to an open blue door with three slanted vents, under no one lettering, taped-up photo prints and a shoe sketch sheet",
+      },
+      {
+        src: `${S3}/adidas_harden/crew.jpg`,
+        alt: "A group poses in front of the What If? center bay between two lockers of stacked sneakers, using the set as a photo moment",
+      },
+    ],
+    // Leads the home archive and the brand activations vertical.
+    featured: true,
+    featuredOrder: 0,
+    sortOrder: 0,
+    stats: [
+      { value: "ROCKET ARENA", label: "CLEVELAND, OHIO" },
+      { value: "6.7K+ LIKES", label: "ON THE CAVALIERS' OFFICIAL INSTAGRAM" },
+      { value: "12 × 8 × 3 FT", label: "ROYAL BLUE LOCKER ROOM SET" },
+      { value: "NYC TO CLE", label: "FABRICATED IN NYC, DRIVEN AND INSTALLED ON SITE" },
     ],
   },
 ];
