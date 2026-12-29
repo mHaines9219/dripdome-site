@@ -208,7 +208,10 @@ function Filmstrip({
               >
                 <NBImage
                   src={src}
-                  alt={`${alt}, frame ${idx + 1}`}
+                  alt={
+                    (typeof image !== "string" && image.alt) ||
+                    `${alt}, frame ${idx + 1}`
+                  }
                   fill
                   sizes="(max-width: 600px) 82vw, 44vw"
                   style={{ objectFit, objectPosition: position }}

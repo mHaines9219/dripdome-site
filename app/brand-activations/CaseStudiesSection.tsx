@@ -47,7 +47,7 @@ type CaseStudy = {
    * When set, the plate renders a scroll-snap carousel instead of one image.
    * An object entry overrides the object-position for that frame only.
    */
-  images?: (string | { src: string; position?: string })[];
+  images?: (string | { src: string; position?: string; alt?: string })[];
   /**
    * Exactly two shots shown side by side in the plate, no carousel. Wins over
    * `images` when both are set.
@@ -77,6 +77,46 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     number: "01",
     client: "ADIDAS",
+    category: "CAMPAIGN PHOTO MOMENT",
+    headline: "A locker room stacked floor to ceiling with sneakers.",
+    copy: "Oversized locker room photo moment for adidas and James Harden's What If? campaign. The royal blue three-bay set carries the adidas and Harden logos. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines.",
+    image: "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/wide.jpg",
+    // Three of four frames are portrait: letterbox instead of cropping.
+    imageFit: "contain",
+    images: [
+      {
+        src: "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/wide.jpg",
+        alt: "Wide view of the adidas and James Harden What If? locker room set on install day, a royal blue three-bay build with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
+      },
+      {
+        src: "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/locker-bench.jpg",
+        alt: "Center bay of the What If? locker room set, a floor-to-header portrait of James Harden holding armfuls of sneakers with a blue bench on cream posts in front",
+      },
+      {
+        src: "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/sneaker-locker.jpg",
+        alt: "Close-up of a locker bay packed floor to ceiling with stacked sneakers, next to an open blue door with three slanted vents, under no one lettering, taped-up photo prints and a shoe sketch sheet",
+      },
+      {
+        src: "https://dripdome-site.s3.us-east-2.amazonaws.com/adidas_harden/crew.jpg",
+        alt: "A group poses in front of the What If? center bay between two lockers of stacked sneakers, using the set as a photo moment",
+      },
+    ],
+    imageAlt:
+      "Wide view of the adidas and James Harden What If? locker room set on install day, a royal blue three-bay build with a portrait graphic and bench at center, sneaker-filled lockers on both sides and two display plinths in front",
+    hero: {
+      kind: "text",
+      value: "3 BAYS",
+      label: "ROYAL BLUE LOCKER ROOM SET",
+    },
+    stats: [
+      { value: "DOZENS", label: "OF COLORWAYS, FLOOR TO CEILING" },
+      { value: "3 STRIPES", label: "CUT INTO THE LOCKER DOOR VENTS" },
+      { value: "2 VITRINES", label: "SINGLE SHOES ON BLUE PLINTHS" },
+    ],
+  },
+  {
+    number: "02",
+    client: "ADIDAS",
     category: "RETAIL RACE WEEK ACTIVATION",
     headline: "The whole marathon course, cut into a wall on Fifth Avenue.",
     copy: "Race week photo moment for adidas at the 565 Fifth Avenue flagship, produced with agency Times10 Entertainment. A 6 by 9 foot freestanding wall in cranberry red carries the full 26.2 mile course as a raised route CNC cut from acrylic, from the Staten Island start to the Central Park finish, with the adidas badge and New York 2026 typography CNC cut and mounted proud of the face and every borough and neighborhood in applied vinyl. Geometric rear legs hide the sandbags so it stands on its own.",
@@ -102,7 +142,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "02",
+    number: "03",
     client: "LOWER EAST SIDE GIRLS CLUB",
     category: "CHARITY ACTIVATION",
     headline: "Alice in Wonderland photo moment for 200 guests.",
@@ -125,7 +165,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "03",
+    number: "04",
     client: "VITA KARI",
     category: "PUBLIC ART INSTALLATION",
     headline: "A human billboard on the WeHo Pride parade route.",
@@ -155,7 +195,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "04",
+    number: "05",
     client: "JAMES ORO",
     category: "COMPLEXCON BOOTH",
     headline: "A deconstructed jail cell on the ComplexCon floor.",
@@ -185,7 +225,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "05",
+    number: "06",
     client: "ISMYGIRL · NMG MANAGEMENT",
     category: "EXPO SHOWCASE BOOTH",
     headline: "Three photo sets that doubled day-one signups.",
@@ -213,7 +253,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "06",
+    number: "07",
     client: "FOOT LOCKER",
     category: "HQ PARTY PROPS",
     headline: "A shoebox cooler and street signs for 2 Penn.",
@@ -240,7 +280,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    number: "07",
+    number: "08",
     client: "CATCH ONE",
     category: "NIGHTCLUB ACTIVATIONS",
     headline: "A UV glow wall and a giant mouth DJ booth for club nights.",
@@ -577,7 +617,7 @@ function Carousel({
   objectPosition = "center",
   objectFit = "contain",
 }: {
-  images: (string | { src: string; position?: string })[];
+  images: (string | { src: string; position?: string; alt?: string })[];
   alt: string;
   objectPosition?: string;
   objectFit?: "cover" | "contain";
@@ -634,7 +674,10 @@ function Carousel({
             >
               <NBImage
                 src={src}
-                alt={`${alt}, frame ${i + 1}`}
+                alt={
+                  (typeof image !== "string" && image.alt) ||
+                  `${alt}, frame ${i + 1}`
+                }
                 fill
                 sizes="(max-width: 900px) 100vw, 50vw"
                 style={{ objectFit, objectPosition: position }}
@@ -912,7 +955,7 @@ export default function CaseStudiesSection() {
         <Typography
           sx={{ ...NB_MONO_SX, fontSize: 12, color: NB_COLORS.steel }}
         >
-          CASE FILES · 07 ENTRIES
+          CASE FILES · 08 ENTRIES
         </Typography>
       </Box>
 
@@ -924,7 +967,7 @@ export default function CaseStudiesSection() {
             maxWidth: 720,
           }}
         >
-          Seven builds across retail, charity, tech, music, and CPG. Same studio.
+          Eight builds across retail, charity, tech, music, and CPG. Same studio.
           Same team. Very different briefs.
         </Typography>
       </Box>
