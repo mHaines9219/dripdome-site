@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import NBImage from "./NBImage";
+import LinkedText from "./LinkedText";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Box, IconButton, Typography } from "@mui/material";
@@ -476,7 +477,7 @@ export default function JobFile({
           <Typography
             sx={{ fontSize: { xs: 15, md: 17 }, color: NB_COLORS.ink }}
           >
-            {project.blurb}
+            <LinkedText text={project.blurb} link={project.blurbLink} />
           </Typography>
         </Box>
       </Box>

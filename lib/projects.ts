@@ -60,6 +60,13 @@ export type ProjectImage =
  * Pre-build concept render (SketchUp / 3D). Shown in its own panel beside the
  * filmstrip so the design intent sits next to the shipped build.
  */
+/** An external link on a phrase inside a blurb or case study copy. */
+export interface TextLink {
+  href: string;
+  /** Exact substring of the copy that becomes the link. */
+  text: string;
+}
+
 export interface ProjectRender {
   src: string;
   /** CSS object-position for the render crop. Defaults to "center". */
@@ -74,6 +81,8 @@ export interface Project {
   vertical: VerticalKey;
   scope: string;
   blurb: string;
+  /** Optional external link on a phrase inside `blurb`. */
+  blurbLink?: TextLink;
   images: ProjectImage[];
   /** Optional concept render, displayed alongside the build filmstrip. */
   render?: ProjectRender;
@@ -596,7 +605,12 @@ export const PROJECTS: Project[] = [
     title: "WHAT IF? LOCKER ROOM - ADIDAS x JAMES HARDEN, CLEVELAND",
     vertical: "activation",
     scope: "FABRICATION · INSTALL · DESIGN DEVELOPED WITH 10TIMES",
-    blurb: `Locker room photo moment promoting James Harden's new adidas shoe, installed at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines.`,
+    blurb: `Locker room photo moment promoting James Harden's new adidas shoe, installed at Rocket Arena in Cleveland, Ohio for a regular season Cavaliers game. Working with agency 10times on the design, DripDome fabricated the 12 foot wide, 8 foot tall, 3 foot deep royal blue set in NYC, drove it to Cleveland and installed it on site. In the center bay, a floor-to-header portrait of Harden holding armfuls of sneakers sits under the WHAT IF? headline, with a blue bench in front where guests sit for the shot. The two flanking lockers are packed floor to ceiling with stacked sneakers in dozens of colorways, lit by blue LED strips under the header. An open locker door has three slanted vents as a nod to the three stripes, and two plinths with clear cases show single shoes above the campaign lines. The activation was reposted by the Cleveland Cavaliers' official Instagram account.`,
+    blurbLink: {
+      // Owner-supplied link to the repost. A repost only, not a partnership.
+      href: "https://www.instagram.com/p/Dg_MbaZnYuN/",
+      text: "reposted by the Cleveland Cavaliers' official Instagram account",
+    },
     // Three of four frames are portrait: show the whole piece. The landscape
     // install-day shot leads because it fills the 4:3 frame. All four photos
     // cleared by the owner, including the edited ones with insets.
