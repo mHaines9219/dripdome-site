@@ -648,31 +648,31 @@ export const PROJECTS: Project[] = [
     slug: "sloan-hooks-podcast-studio",
     jobNo: "22",
     client: "SLOAN HOOKS",
-    title: "PODCAST STUDIO SET - SLOAN HOOKS",
+    title: "SLOAN HOOKS PODCAST STUDIO",
     vertical: "podcast",
-    scope: "PODCAST STUDIO SET · BUILT-IN BACKDROP WALL · ARCHED LED NICHES · SLAT FEATURE PANEL",
-    blurb: `Built the custom podcast studio set for the Sloan Hooks podcast on YouTube. A dark walnut-tone built-in spans the back wall as the podcast backdrop wall. At its center, a panel of vertical wood slats carries a white LED neon sign reading LET'S GET INTO IT. Two arched display niches with warm LED strip lighting sit either side, holding YouTube Creator Award plaques above cabinets with brass pulls, and open shelving closes the outer edges. A matching desk sits in front. On camera the set glows warm amber, with the host framed dead center under the neon. Since the set was completed, the show has drawn 5.6M+ YouTube views.`,
+    scope: "DESIGN · 3D RENDERING · FABRICATION · INSTALL · BUILT-IN BACKDROP WALL · ARCHED LED NICHES · SLAT FEATURE PANEL",
+    blurb: `Designed, 3D rendered, fabricated and installed a custom podcast studio build in Los Angeles for the Sloan Hooks podcast on YouTube, at a private location. A dark walnut-tone built-in spans the back wall as the podcast backdrop wall, composed for camera. At its center, a panel of vertical wood slats frames a custom neon sign. Two arched display niches with warm LED strip lighting sit either side, holding YouTube Creator Award plaques above cabinets with brass pulls, and open shelving closes the outer edges. A matching desk sits in front. The build took 3 days. On camera the set glows warm amber, with the host framed dead center under the neon. Since the set was completed, the show has drawn 5.6M+ YouTube views.`,
     // The wide shot (about 4:3) leads because it fills the frame and shows the
     // whole build. The on-air frame (about 16:9) letterboxes under the default
     // "contain", so nothing is cropped and the host's face stays in frame.
     images: [
       {
         src: `${S3}/sloan_hooks/studio-wide.png`,
-        alt: "Wide view of the custom podcast studio set DripDome built for the Sloan Hooks podcast, a walnut-tone podcast backdrop wall with a neon sign, two LED-lit arched niches holding YouTube Creator Award plaques, open shelving and a matching desk in front",
+        alt: "Wide view of the custom podcast studio DripDome designed and built in Los Angeles for the Sloan Hooks podcast, a walnut-tone podcast backdrop wall with a neon sign, two LED-lit arched niches holding YouTube Creator Award plaques, open shelving and a matching desk in front",
       },
       {
         src: `${S3}/sloan_hooks/on-air.png`,
-        alt: "On-air frame from the Sloan Hooks podcast on YouTube, the host at a mic centered under a white LED neon sign reading LET'S GET INTO IT on a wood slat panel, between two arched niches lit with warm LED strips",
+        alt: "On-air frame from the Sloan Hooks podcast studio in Los Angeles, the host at a mic centered under a white LED neon sign reading LET'S GET INTO IT on a wood slat panel, between two arched niches lit with warm LED strips",
       },
     ],
     stats: [
       { value: "5.6M+", label: "YOUTUBE VIEWS SINCE THE BUILD" },
-      { value: "BUILT-IN", label: "WALNUT-TONE BACKDROP WALL" },
-      { value: "2 ARCHES", label: "LED-LIT DISPLAY NICHES" },
-      { value: "LED NEON", label: "LET'S GET INTO IT, ON A WOOD SLAT PANEL" },
+      { value: "3 DAYS", label: "BUILD TIMELINE" },
+      { value: "LOS ANGELES", label: "PRIVATE LOCATION" },
+      { value: "DESIGN TO INSTALL", label: "3D RENDERED, FABRICATED AND INSTALLED" },
     ],
-    // Placement is CHIEF's default, owner to confirm: first on the podcast
-    // studios page, second on the home archive after the Harden build.
+    // Placement: first on the podcast studios page, second on the home archive
+    // after the Harden build.
     featured: true,
     featuredOrder: 1,
     sortOrder: 0,
