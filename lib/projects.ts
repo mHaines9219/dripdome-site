@@ -648,7 +648,7 @@ export const PROJECTS: Project[] = [
     slug: "sloan-hooks-podcast-studio",
     jobNo: "22",
     client: "SLOAN HOOKS",
-    title: "SLOAN HOOKS PODCAST STUDIO",
+    title: "SLOAN HOOKS PODCAST STUDIO - LOS ANGELES",
     vertical: "podcast",
     scope: "DESIGN · 3D RENDERING · FABRICATION · INSTALL · BUILT-IN BACKDROP WALL · ARCHED LED NICHES · SLAT FEATURE PANEL",
     blurb: `Designed, 3D rendered, fabricated and installed a custom podcast studio build in Los Angeles for the Sloan Hooks podcast on YouTube, at a private location. A dark walnut-tone built-in spans the back wall as the podcast backdrop wall, composed for camera. At its center, a panel of vertical wood slats frames a custom neon sign. Two arched display niches with warm LED strip lighting sit either side, holding YouTube Creator Award plaques above cabinets with brass pulls, and open shelving closes the outer edges. A matching desk sits in front. The build took 3 days. On camera the set glows warm amber, with the host framed dead center under the neon. Since the set was completed, the show has drawn 5.6M+ YouTube views.`,
