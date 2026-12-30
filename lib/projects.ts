@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     blurb: `Built a 10 by 8 foot Alice in Wonderland photo moment featuring custom vinyl wrapped playing cards with the organization's initials and a lush garden wall backdrop. Fabricated off site and installed in under two hours despite strict venue constraints. Organizers cited it as the highlight of the evening.`,
     render: { src: `${S3}/lesgc/render.jpg` },
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 1,
     images: [
       `${S3}/lesgc/view.jpg`,
       `${S3}/lesgc/twogirls.jpg`,
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
       { value: "TURNKEY", label: "DESIGN TO STYLING" },
     ],
     featured: true,
-    featuredOrder: 9,
+    featuredOrder: 8,
   },
   {
     slug: "this-is-not-a-billboard",
@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
       { value: "IG DRAFTS FUND", label: "PROJECT BACKING" },
     ],
     featured: true,
-    featuredOrder: 7,
+    featuredOrder: 6,
   },
   {
     slug: "google-photos",
@@ -214,7 +214,7 @@ export const PROJECTS: Project[] = [
       { value: "1K+", label: "COMMENTS" },
     ],
     featured: true,
-    featuredOrder: 6,
+    featuredOrder: 5,
   },
   {
     slug: "notloveline",
@@ -240,7 +240,7 @@ export const PROJECTS: Project[] = [
       { value: "4 DAYS", label: "BUILD TIMELINE" },
     ],
     featured: true,
-    featuredOrder: 5,
+    featuredOrder: 4,
   },
   {
     slug: "original-southside",
@@ -311,7 +311,7 @@ export const PROJECTS: Project[] = [
       { value: "6", label: "EPISODES · SEASON 1" },
     ],
     featured: true,
-    featuredOrder: 8,
+    featuredOrder: 7,
   },
   {
     slug: "crisscut-new-york",
@@ -393,7 +393,7 @@ export const PROJECTS: Project[] = [
       { value: "PRIVATE", label: "HILTON RESIDENCE" },
     ],
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 2,
   },
   {
     slug: "james-oro-complexcon",
@@ -489,7 +489,7 @@ export const PROJECTS: Project[] = [
       { value: "CUT VINYL", label: "BRAND GRAPHICS" },
     ],
     featured: true,
-    featuredOrder: 10,
+    featuredOrder: 9,
   },
   // Holiday foyer install (job 16): not released yet. Uncomment when cleared by the client.
   // {
@@ -589,7 +589,7 @@ export const PROJECTS: Project[] = [
       `${S3}/adidas/3.jpg`,
     ],
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 3,
     sortOrder: 1,
     stats: [
       { value: "565 5TH AVE", label: "ADIDAS FLAGSHIP · NYC" },
@@ -676,10 +676,8 @@ export const PROJECTS: Project[] = [
       { value: "LOS ANGELES", label: "PRIVATE LOCATION" },
       { value: "DESIGN TO INSTALL", label: "3D RENDERED, FABRICATED AND INSTALLED" },
     ],
-    // Placement: first on the podcast studios page, second on the home archive
-    // after the Harden build.
-    featured: true,
-    featuredOrder: 1,
+    // Placement: first on the podcast studios page and under the podcast tab.
+    // Not in the home archive's featured list (owner request, 2026-12-30).
     sortOrder: 0,
   },
 ];
