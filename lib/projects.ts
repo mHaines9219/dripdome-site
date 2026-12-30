@@ -665,6 +665,11 @@ export const PROJECTS: Project[] = [
         alt: "On-air frame from the Sloan Hooks podcast studio in Los Angeles, the host at a mic centered under a white LED neon sign reading LET'S GET INTO IT on a wood slat panel, between two arched niches lit with warm LED strips",
       },
     ],
+    // SketchUp render, about 3:2. The 4:3 cover crop trims about 6% off each
+    // side, which only touches the grey margin and cutaway side walls. The
+    // built-in is centred in the shot, so the default "center" keeps the whole
+    // wall, shelving column and desk in frame.
+    render: { src: `${S3}/sloan_hooks/render.png` },
     stats: [
       { value: "5.6M+", label: "YOUTUBE VIEWS SINCE THE BUILD" },
       { value: "3 DAYS", label: "BUILD TIMELINE" },
